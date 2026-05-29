@@ -1,0 +1,61 @@
+# Main configuration — picks plugins + tunes runtime.
+# Every key can be overridden by env vars (see trials_ai/config.py).
+
+version: 1
+
+# ─────────────────────────────── plugin selection ───────────────────────────
+plugins:
+  llm: ollama                       # ollama (default, open-source) | openai | anthropic | mock
+  registry_search: clinicaltrials_gov  # clinicaltrials_gov | mock
+  edc: csv                          # csv (default in-memory) | mock
+  citation: local_corpus            # local_corpus | mock
+  deidentify: safe_harbor           # safe_harbor | mock
+  notification: log                 # log
+
+llm:
+  ollama:
+    base_url: http://localhost:11434
+    model: llama3.1:8b
+    temperature: 0.1
+  openai:
+    model: gpt-4o-mini
+    temperature: 0.1
+  anthropic:
+    model: claude-sonnet-4-5
+    temperature: 0.1
+
+# ─────────────────────────────── EDC defaults ──────────────────────────────
+edc:
+  subjects_path: ./data/sample_subjects.csv
+  visits_path:   ./data/sample_visits.csv
+  aes_path:      ./data/sample_aes.csv
+  audit_trail_path: ./audit_log.jsonl
+
+# ─────────────────────────────── adverse events ─────────────────────────────
+adverse_events:
+  severity_levels: [mild, moderate, severe]
+  causality_levels: [unrelated, unlikely, possible, probable, definite]
+  sae_criteria:
+    - death
+    - life_threatening
+    - hospitalization
+    - persistent_disability
+    - congenital_anomaly
+  default_causality_threshold: probable
+
+# ─────────────────────────────── citation enforcement ───────────────────────
+qa:
+  require_citations: true
+  min_citation_overlap: 0.10
+  max_citations: 5
+
+# ─────────────────────────────── safety flags ───────────────────────────────
+safety:
+  refuse_phi_inputs: true            # block obvious PHI patterns (names, IDs, DOBs)
+  enforce_synthetic_data_demo: true  # warn if path looks like real-data folders
+  allow_live_registries: true        # CTRI / EU CTR / live PubMed calls
+  allow_phi: false                   # bookkeeping; runtime check reads ALLOW_PHI env
+
+audit:
+  enabled: true
+  file: ./audit_log.jsonl

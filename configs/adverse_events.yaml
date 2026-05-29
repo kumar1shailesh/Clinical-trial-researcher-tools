@@ -1,0 +1,27 @@
+# Adverse-event handling policy. Aligns loosely with CTCAE / MedDRA terms but
+# stays open-source-friendly (no licensed dictionary embedded).
+
+version: 1
+
+# Heuristic mapping from common verbatim terms to severity (overridable by
+# investigator entry on the AE form).
+verbatim_severity_hints:
+  mild: ["headache", "nausea", "fatigue", "rash mild", "dizziness"]
+  moderate: ["vomiting", "moderate rash", "fever", "abdominal pain"]
+  severe: ["anaphylaxis", "cardiac arrest", "seizure", "respiratory failure"]
+
+# Automatic SAE flagging when any of these terms appear regardless of
+# investigator-reported severity. Errs on the side of caution.
+auto_sae_terms:
+  - "anaphylaxis"
+  - "cardiac arrest"
+  - "respiratory failure"
+  - "stroke"
+  - "myocardial infarction"
+  - "death"
+  - "stevens-johnson"
+
+# Notification threshold: a CRA / sponsor pager event fires for any of these.
+escalate_when:
+  any_sae: true
+  causality_at_or_above: probable

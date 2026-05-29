@@ -1,0 +1,53 @@
+[
+  {
+    "trial_id": "MOCK-001",
+    "title": "Mock Phase 2 trial of XYZ-101 in moderate asthma",
+    "status": "recruiting",
+    "phase": "phase_2",
+    "conditions": ["Asthma", "Bronchial asthma"],
+    "interventions": ["XYZ-101 oral", "Placebo"],
+    "sponsor": "Mock Pharma Pvt Ltd",
+    "countries": ["IN", "US"],
+    "enrollment_target": 240,
+    "enrollment_actual": 92,
+    "start_date": "2025-09-01",
+    "completion_date": "2027-06-30",
+    "summary": "A randomized, double-blind, placebo-controlled trial evaluating XYZ-101 in adults with moderate persistent asthma.",
+    "source": "mock",
+    "url": null
+  },
+  {
+    "trial_id": "MOCK-002",
+    "title": "Open-label safety study of ABC-22 in type 2 diabetes",
+    "status": "active_not_recruiting",
+    "phase": "phase_3",
+    "conditions": ["Type 2 diabetes"],
+    "interventions": ["ABC-22"],
+    "sponsor": "Mock Sponsor Inc",
+    "countries": ["US"],
+    "enrollment_target": 600,
+    "enrollment_actual": 612,
+    "start_date": "2024-03-15",
+    "completion_date": "2026-12-31",
+    "summary": "Open-label safety and tolerability of ABC-22 in adults with inadequately controlled type 2 diabetes mellitus.",
+    "source": "mock",
+    "url": null
+  },
+  {
+    "trial_id": "MOCK-003",
+    "title": "Phase 1 single ascending dose study of DEF-7",
+    "status": "completed",
+    "phase": "phase_1",
+    "conditions": ["Healthy volunteers"],
+    "interventions": ["DEF-7"],
+    "sponsor": "Mock Biotech",
+    "countries": ["IN"],
+    "enrollment_target": 48,
+    "enrollment_actual": 48,
+    "start_date": "2023-05-01",
+    "completion_date": "2024-04-30",
+    "summary": "First-in-human single ascending dose study to evaluate pharmacokinetics and safety.",
+    "source": "mock",
+    "url": null
+  }
+]

@@ -1,0 +1,10 @@
+subject_id,site_id,age,sex,race,country,consent_date,enrollment_date,withdrawn,withdrawal_reason
+S-001,01,42,M,Asian,IN,2026-01-05,2026-01-08,false,
+S-002,01,35,F,Asian,IN,2026-01-07,2026-01-10,false,
+S-003,02,67,M,White,US,2026-01-09,2026-01-12,false,
+S-004,02,58,F,Black,US,2026-01-11,2026-01-14,true,withdrew consent
+S-005,03,29,F,Asian,IN,2026-01-12,2026-01-15,false,
+S-006,03,71,M,White,GB,2026-01-15,2026-01-19,false,
+S-007,01,150,F,Asian,IN,2026-01-16,2026-01-18,false,
+S-008,01,33,U,Asian,IN,2026-01-17,2026-01-19,false,
+S-008,02,28,F,Asian,IN,2026-01-20,2026-01-22,false,

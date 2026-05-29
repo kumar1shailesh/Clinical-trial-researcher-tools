@@ -1,0 +1,24 @@
+# Citation corpus — the QA engine refuses to answer if no source can be cited.
+
+version: 1
+
+sources:
+  - id: ich_gcp
+    title: "ICH E6(R2) Good Clinical Practice — Guideline"
+    file: ./data/citations/ich_gcp_sections.jsonl
+    weight: 1.0
+
+  - id: cdisc_sdtm
+    title: "CDISC SDTM Implementation Guide (excerpts)"
+    file: ./data/citations/cdisc_sdtm_sections.jsonl
+    weight: 1.0
+
+  - id: fda_guidance
+    title: "FDA Guidance for Industry (selected)"
+    file: ./data/citations/fda_guidance_sections.jsonl
+    weight: 1.0
+
+  - id: ema_guidance
+    title: "EMA Guidance (selected)"
+    file: ./data/citations/ema_guidance_sections.jsonl
+    weight: 1.0

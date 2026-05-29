@@ -1,0 +1,8 @@
+ae_id,subject_id,verbatim_term,start_date,end_date,severity,causality,serious,outcome,notes
+AE-1,S-001,headache,2026-01-10,2026-01-11,mild,possible,false,recovered,
+AE-2,S-002,nausea,2026-01-12,2026-01-13,mild,possible,false,recovered,
+AE-3,S-003,fatigue,2026-01-14,2026-01-20,moderate,probable,false,recovered,
+AE-4,S-005,fever,2026-01-18,2026-01-22,moderate,probable,false,recovered,
+AE-5,S-006,anaphylaxis,2026-01-25,,severe,probable,true,,under investigation
+AE-6,S-001,dizziness,2026-01-04,2026-01-06,mild,unrelated,false,recovered,pre-consent onset for test
+AE-7,S-003,cardiac arrest,2026-01-30,,severe,possible,false,,SAE serious flag missing on purpose

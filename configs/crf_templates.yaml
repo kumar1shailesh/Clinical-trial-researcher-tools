@@ -1,0 +1,44 @@
+# Case Report Form (CRF) templates — used by the EDC engine to validate
+# inbound data. Each form lists fields, datatypes, and required flags.
+
+version: 1
+
+forms:
+  - id: DM
+    title: "Demographics (CDISC SDTM aligned)"
+    sdtm_domain: DM
+    fields:
+      - { name: SUBJID,   type: string,  required: true, label: "Subject ID" }
+      - { name: AGE,      type: integer, required: true, label: "Age at consent (years)", min: 0, max: 120 }
+      - { name: SEX,      type: choice,  required: true, label: "Sex", choices: ["M","F","U","UNDIFFERENTIATED"] }
+      - { name: RACE,     type: string,  required: false, label: "Race" }
+      - { name: COUNTRY,  type: string,  required: true,  label: "Country (ISO 3166-1 alpha-2)" }
+      - { name: CONSDT,   type: date,    required: true,  label: "Consent date" }
+
+  - id: VS
+    title: "Vital Signs"
+    sdtm_domain: VS
+    fields:
+      - { name: SUBJID,   type: string,  required: true }
+      - { name: VISIT,    type: string,  required: true,  label: "Visit name" }
+      - { name: VSDT,     type: date,    required: true,  label: "Measurement date" }
+      - { name: HR,       type: number,  required: false, label: "Heart rate (bpm)", min: 20, max: 220 }
+      - { name: SYSBP,    type: number,  required: false, label: "Systolic BP (mmHg)", min: 50, max: 260 }
+      - { name: DIABP,    type: number,  required: false, label: "Diastolic BP (mmHg)", min: 30, max: 180 }
+      - { name: TEMP,     type: number,  required: false, label: "Temperature (°C)", min: 30, max: 43 }
+
+  - id: AE
+    title: "Adverse Events"
+    sdtm_domain: AE
+    fields:
+      - { name: SUBJID,   type: string,  required: true }
+      - { name: AETERM,   type: string,  required: true,  label: "AE verbatim term" }
+      - { name: AESTDT,   type: date,    required: true,  label: "Start date" }
+      - { name: AEENDT,   type: date,    required: false, label: "End date" }
+      - { name: AESEV,    type: choice,  required: true,  label: "Severity",
+          choices: ["mild","moderate","severe"] }
+      - { name: AEREL,    type: choice,  required: true,  label: "Causality (per investigator)",
+          choices: ["unrelated","unlikely","possible","probable","definite"] }
+      - { name: AESER,    type: boolean, required: true,  label: "Serious Adverse Event?" }
+      - { name: AEOUT,    type: choice,  required: false, label: "Outcome",
+          choices: ["recovered","recovering","not_recovered","fatal","unknown"] }

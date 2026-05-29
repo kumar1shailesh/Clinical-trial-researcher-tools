@@ -1,0 +1,45 @@
+# Edit-check rules — applied by the EDC engine to every inbound form row.
+
+version: 1
+
+checks:
+  - id: EC001
+    description: "AGE within 0-120 years"
+    form: DM
+    field: AGE
+    rule: range
+    params: { min: 0, max: 120 }
+    severity: error
+
+  - id: EC002
+    description: "SUBJID is required and unique"
+    form: DM
+    field: SUBJID
+    rule: required_unique
+    severity: error
+
+  - id: EC003
+    description: "AE start date must be on/after consent date"
+    form: AE
+    rule: ae_starts_after_consent
+    severity: warn
+
+  - id: EC004
+    description: "Serious AE must specify outcome"
+    form: AE
+    rule: sae_requires_outcome
+    severity: error
+
+  - id: EC005
+    description: "Systolic > Diastolic blood pressure"
+    form: VS
+    rule: sysbp_gt_diabp
+    severity: error
+
+  - id: EC006
+    description: "Heart rate inside physiological range"
+    form: VS
+    field: HR
+    rule: range
+    params: { min: 20, max: 220 }
+    severity: error
